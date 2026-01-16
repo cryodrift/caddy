@@ -1,0 +1,7 @@
+{
+    "name": "cryodrift/caddy",
+    "description": "Caddy + Haproxy",
+    "type": "library",
+    "license": "MIT",
+    "version": "0.1.0"
+}

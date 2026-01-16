@@ -1,0 +1,8 @@
+{
+ local_certs lifetime 300h
+}
+test.localhost {
+	reverse_proxy {
+		to haproxy:8080
+	}
+}

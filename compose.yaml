@@ -1,0 +1,32 @@
+
+services:
+  caddy:
+    image: caddy:latest
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    networks:
+      - internal
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./site:/srv
+      - ./caddy_data:/data
+      - ./caddy_config:/config
+  haproxy:
+    image: haproxy:latest
+    restart: unless-stopped
+    volumes:
+      - ./haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg
+    networks:
+      - internal
+      - containersnet
+
+# RUN: docker network create containersnet
+networks:
+  containersnet:
+    external: true
+    driver: bridge
+  frontend:
+  internal:
